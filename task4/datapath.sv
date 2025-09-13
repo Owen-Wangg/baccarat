@@ -20,13 +20,13 @@ module datapath(input logic slow_clock, input logic fast_clock, input logic rese
 
     dealcard dealcard(.clock(fast_clock), .resetb(resetb), .new_card(new_card));
 
-    reg4 p1_reg(.clock(slow_clock), .resetb(resetb), .enable(load_pcard1), .d(new_card), .q(pcard1));
-    reg4 p2_reg(.clock(slow_clock), .resetb(resetb), .enable(load_pcard2), .d(new_card), .q(pcard2));
-    reg4 p3_reg(.clock(slow_clock), .resetb(resetb), .enable(load_pcard3), .d(new_card), .q(pcard3));
+    reg4 p1_reg(.clock(slow_clock), .resetb(resetb), .enable(load_pcard1), .in(new_card), .out(pcard1));
+    reg4 p2_reg(.clock(slow_clock), .resetb(resetb), .enable(load_pcard2), .in(new_card), .out(pcard2));
+    reg4 p3_reg(.clock(slow_clock), .resetb(resetb), .enable(load_pcard3), .in(new_card), .out(pcard3));
 
-    reg4 d1_reg(.clock(slow_clock), .resetb(resetb), .enable(load_dcard1), .d(new_card), .q(dcard1));
-    reg4 d2_reg(.clock(slow_clock), .resetb(resetb), .enable(load_dcard2), .d(new_card), .q(dcard2));
-    reg4 d3_reg(.clock(slow_clock), .resetb(resetb), .enable(load_dcard3), .d(new_card), .q(dcard3));
+    reg4 d1_reg(.clock(slow_clock), .resetb(resetb), .enable(load_dcard1), .in(new_card), .out(dcard1));
+    reg4 d2_reg(.clock(slow_clock), .resetb(resetb), .enable(load_dcard2), .in(new_card), .out(dcard2));
+    reg4 d3_reg(.clock(slow_clock), .resetb(resetb), .enable(load_dcard3), .in(new_card), .out(dcard3));
     
     scorehand player(.card1(pcard1), .card2(pcard2), .card3(pcard3), .total(pscore));
     scorehand dealer(.card1(dcard1), .card2(dcard2), .card3(dcard3), .total(dscore));
@@ -45,3 +45,13 @@ module datapath(input logic slow_clock, input logic fast_clock, input logic rese
     
 endmodule
 
+module reg4(input logic clock, input logic resetb, input logic enable, input logic [3:0] in, output logic [3:0] out);
+
+    always_ff @(posedge clock) begin    //dont include "or negedge resetb" since synchronous reset
+        if(!resetb)
+            out <= 4'b0000;
+        else if(enable)
+            out <= in;
+    end
+
+endmodule
