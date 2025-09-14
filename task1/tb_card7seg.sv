@@ -4,9 +4,9 @@ module tb_card7seg();
 // 10,000 ticks (equivalent to "initial #10000 $finish();").
 
 `define ACE 4'b0001
-`define KING 4'b0010
-`define QUEEN 4'b0010
-`define JACK 4'b0010
+`define `KING 4'b1101
+`define `QUEEN 4'b1100
+`define `JACK 4'b1011
 
 logic [3:0] SW;
 logic [6:0] HEX0;
@@ -23,10 +23,10 @@ initial begin
 
   //CYCLE THROUGH DIGITS
   $display("ACE");
-  SW = ACE;
+  SW = `ACE;
   assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, ACE);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, `ACE);
       end
   #10;
 
@@ -103,26 +103,26 @@ initial begin
   #10;
 
   $display("JACK");
-  SW = JACK;
+  SW = `JACK;
   assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, JACK);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, `JACK);
       end
   #10;
 
   $display("QUEEN");
-  SW = QUEEN;
+  SW = `QUEEN;
   assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, QUEEN);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, `QUEEN);
       end
   #10;
 
   $display("KING");
-  SW = KING;
+  SW = `KING;
   assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, KING);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, `KING);
       end
   #10;
 end
