@@ -34,7 +34,7 @@ initial begin
   SW = 4'd2;
   assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, TWO);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 4'd2);
       end
   #10;
 
