@@ -26,103 +26,103 @@ initial begin
   SW = `ACE;
   assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, `ACE);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b0001000);
       end
   #10;
 
   $display("TWO");
   SW = 4'd2;
-  assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
+  assert (tb_card7seg.DUT.HEX0 == 7'b0100100) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 4'd2);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b0100100);
       end
   #10;
 
-  $display("4'd3");
+  $display("THREE");
   SW = 4'd3;
-  assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
+  assert (tb_card7seg.DUT.HEX0 == 7'b0110000) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 4'd3);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b0110000);
       end
   #10;
 
-  $display("4'd4");
+  $display("FOUR");
   SW = 4'd4;
-  assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
+  assert (tb_card7seg.DUT.HEX0 == 7'b0011001) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 4'd4);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b0011001);
       end
   #10;
 
-  $display("4'd5");
+  $display("FIVE");
   SW = 4'd5;
-  assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
+  assert (tb_card7seg.DUT.HEX0 == 7'b0010010) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 4'd5);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b0010010);
       end
   #10;
 
-  $display("4'd6");
+  $display("SIX");
   SW = 4'd6;
-  assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
+  assert (tb_card7seg.DUT.HEX0 == 7'b0000010) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 4'd6);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b0000010);
       end
   #10;
 
-  $display("4'd7");
+  $display("SEVEN");
   SW = 4'd7;
-  assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
+  assert (tb_card7seg.DUT.HEX0 == 7'b1111000) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 4'd7);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b1111000);
       end
   #10;
 
-  $display("4'd8");
+  $display("EIGHT");
   SW = 4'd8;
-  assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
+  assert (tb_card7seg.DUT.HEX0 == 7'b0000000) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 4'd8);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b0000000);
       end
   #10;
 
-  $display("4'd9");
+  $display("NINE");
   SW = 4'd9;
-  assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
+  assert (tb_card7seg.DUT.HEX0 == 7'b0010000) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 4'd9);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b0010000);
       end
   #10;
 
-  $display("4'd10");
+  $display("TEN");
   SW = 4'd10;
-  assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
+  assert (tb_card7seg.DUT.HEX0 == 7'b1000000) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 4'd10);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b1000000);
       end
   #10;
 
   $display("JACK");
   SW = `JACK;
-  assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
+  assert (tb_card7seg.DUT.HEX0 == 7'b1100001) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, `JACK);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b1100001);
       end
   #10;
 
   $display("QUEEN");
   SW = `QUEEN;
-  assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
+  assert (tb_card7seg.DUT.HEX0 == 7'b0011000) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, `QUEEN);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b0011000);
       end
   #10;
 
   $display("KING");
   SW = `KING;
-  assert (tb_card7seg.DUT.HEX0 == 7'b0001000) $display("PASS");
+  assert (tb_card7seg.DUT.HEX0 == 7'b0001001) $display("PASS");
       else begin
-          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, `KING);
+          $display("FAIL. Actual %d. Expected: %d", tb_card7seg.DUT.HEX0, 7'b0001001);
       end
   #10;
 end
