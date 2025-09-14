@@ -4,9 +4,9 @@ module tb_card7seg();
 // 10,000 ticks (equivalent to "initial #10000 $finish();").
 
 `define ACE 4'b0001
-`define `KING 4'b1101
-`define `QUEEN 4'b1100
-`define `JACK 4'b1011
+`define KING 4'b1101
+`define QUEEN 4'b1100
+`define JACK 4'b1011
 
 logic [3:0] SW;
 logic [6:0] HEX0;
