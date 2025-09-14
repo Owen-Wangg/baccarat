@@ -49,6 +49,7 @@ module p_statemachine(input logic slow_clock, input logic resetb,
         load_dcard2 = 0;
         load_dcard3 = 0;
         player_win_light = 0;
+        dealer_win_light = 0;
 
         case(p_state)
             `WAIT: begin
@@ -67,8 +68,34 @@ module p_statemachine(input logic slow_clock, input logic resetb,
                 load_dcard2 = 1;
             end
             `STOP: begin
-
+                //natural
+                if(pscore >= 8 || dscore >= 8) begin
+                    if(pscore > dscore)
+                        player_win_light = 1;
+                    else if(dscore > pscore)
+                        dealer_win_light = 1;
+                    else begin  // tie with natural
+                        player_win_light = 1;
+                        dealer_win_light = 1;
+                    end
+                end
+                // else if(pscore <= 5) begin
+                //     //player draws third card
+                //     load_pcard3 = 1;
+                    
+                //     //dealer draws third card based on rules
+                //     if(dscore <= 5) begin
+                //         load_dcard3 = 1;
+                //     end
+                // end
+                // else if(pscore == 6 || pscore == 7) begin
+                //     //player stands, dealer draws third card if dscore <= 5
+                //     if(dscore <= 5) begin
+                //         load_dcard3 = 1;
+                //     end
+                // end
             end
+            
             default: begin
                 //outputs already default
             end
