@@ -19,7 +19,7 @@ module p_statemachine(input logic slow_clock, input logic resetb,
     logic [2:0] p_state, n_state;
 
     //present state register
-    always_ff @(posedge slow_clock or negedge resetb) begin
+    always_ff @(posedge slow_clock) begin
         if(!resetb)
             p_state <= `WAIT;
         else
