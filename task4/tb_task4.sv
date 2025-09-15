@@ -68,7 +68,7 @@ module tb_task4 ();
   );
 
   task automatic check_scorehand(input logic [3:0] c1, input logic [3:0] c2, input logic [3:0] c3,
-                                 output logic [3:0] expected);
+                                 input logic [3:0] expected);
     card1 = c1;
     card2 = c2;
     card3 = c3;
@@ -102,8 +102,10 @@ module tb_task4 ();
 
       resetb = 0;
       @(posedge clk);
-      assert (REG4.out == 4'b0000);
-      else reg4ERR = 1;
+      assert (REG4.out == 4'b0000)
+      else begin
+        reg4ERR = 1;
+      end
       resetb = 1;
 
       if (reg4ERR) $display("FAIL");
@@ -113,8 +115,7 @@ module tb_task4 ();
     begin : CARD7SEGTESTS
       $display("CARD7SEG TESTS");
 
-      SW   = 4'd0;
-      HEX0 = 7'b1111111;
+      SW = 4'd0;
       @(posedge clk)
 
       // check light cons for val of sw
