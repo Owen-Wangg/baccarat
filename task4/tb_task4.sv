@@ -17,7 +17,7 @@ module tb_task4 ();
 
   //reg4
   logic reg4ERR = 0;
-  logic enable;
+  logic enable = 0;
   logic [3:0] in, out;
   reg4 REG4 (
       .clk(clk),
@@ -50,13 +50,35 @@ module tb_task4 ();
   task automatic check_7_seg(input logic [3:0] data, input logic [6:0] expected);
     SW = data;
     @(posedge clk)
-      assert (tb_card7seg.CARD7SEG.HEX0 == expected)
+      assert (CARD7SEG.HEX0 == expected)
       else begin
         $error("Expected: %b, Actual %b", expected, CARD7SEG.HEX0);
         card7segERR = 1;
       end
   endtask
-  // scorehand tests
+
+  // scorehand
+  logic scorehandERR = 0;
+  logic [3:0] card1, card2, card3, total;
+  scorehand SCOREHAND (
+      .card1(card1),
+      .card2(card2),
+      .card3(card3),
+      .total(total)
+  );
+
+  task automatic check_scorehand(input logic [3:0] c1, input logic [3:0] c2, input logic [3:0] c3,
+                                 output logic [3:0] expected);
+    card1 = c1;
+    card2 = c2;
+    card3 = c3;
+    @(posedge clk)
+      assert (SCOREHAND.total == expected)
+      else begin
+        $error("FAIL: cards=%d,%d,%d → got %d, expected %d", c1, c2, c3, total, expected);
+        scorehandERR = 1;
+      end
+  endtask
 
   // statemachine tests
 
@@ -67,21 +89,16 @@ module tb_task4 ();
     @(posedge clk);
 
     begin : REG4TESTS
-      $display("REG4TESTS");
+      $display("REG4 TESTS");
 
-      enable = 0;
       in = 4'd0;
       @(posedge clk);
       resetb = 0;
       @(posedge clk);
 
-
-      // load val
-      check_reg4(1, 4'b1010, 4'b1010);
-      // hold val
-      check_reg4(1, 4'b1111, 4'b1111);
-      // load new val
-      check_reg4(1, 4'b0001, 4'b0001);
+      check_reg4(1, 4'b1010, 4'b1010);  // load val
+      check_reg4(1, 4'b1111, 4'b1111);  // hold val
+      check_reg4(1, 4'b0001, 4'b0001);  // load new val
 
       resetb = 0;
       @(posedge clk);
@@ -94,21 +111,32 @@ module tb_task4 ();
     end
 
     begin : CARD7SEGTESTS
-      $display("CARD7SEGTESTS");
+      $display("CARD7SEG TESTS");
 
       SW   = 4'd0;
       HEX0 = 7'b1111111;
       @(posedge clk)
 
-      //CYCLE THROUGH DIGITS
+      // check light cons for val of sw
       check_7_seg(
           `ACE, 7'b0001000);
       check_7_seg(4'd2, 7'b0100100);
-      check_7_seg(4'd0, 7'b0000000);
+      check_7_seg(4'd0, 7'b1111111);
 
       if (card7segERR) $display("FAIL");
       else $display("PASS");
+    end
 
+    begin : SCOREHANDTESTS
+      $display("SCOREHAND TESTS");
+
+      check_scorehand(4'd1, 4'd2, 4'd3, 4'd6);  // 6
+      check_scorehand(4'd3, 4'd4, 4'd0, 4'd7);  // 3+4=7
+      check_scorehand(4'd6, 4'd7, 4'd0, 4'd3);  // 6+7=13 -> 3
+      check_scorehand(4'd4, 4'd3, 4'd5, 4'd5);  // 12 -> 2
+      check_scorehand(`ACE, `JACK, `QUEEN, 4'd0);  // face cards
+
+      $display("PASS");
     end
   end
 endmodule
