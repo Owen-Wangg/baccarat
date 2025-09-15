@@ -85,21 +85,6 @@ module statemachine (
             dealer_win_light = 1;
           end
         end
-        // else if(pscore <= 5) begin
-        //     //player draws third card
-        //     load_pcard3 = 1;
-
-        //     //dealer draws third card based on rules
-        //     if(dscore <= 5) begin
-        //         load_dcard3 = 1;
-        //     end
-        // end
-        // else if(pscore == 6 || pscore == 7) begin
-        //     //player stands, dealer draws third card if dscore <= 5
-        //     if(dscore <= 5) begin
-        //         load_dcard3 = 1;
-        //     end
-        // end
       end
 
       default: begin
