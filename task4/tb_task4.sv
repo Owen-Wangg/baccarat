@@ -48,10 +48,10 @@ module tb_task4 ();
   // card7seg
   logic card7segERR = 0;
   logic [3:0] SW;
-  logic [6:0] HEX0;
+  logic [6:0] HEX;
   card7seg CARD7SEG (
       .SW  (SW),
-      .HEX0(HEX0)
+      .HEX0(HEX)
   );
   task automatic check_7_seg(input logic [3:0] data, input logic [6:0] expected);
     SW = data;
@@ -85,7 +85,7 @@ module tb_task4 ();
       end
   endtask
 
-  // statemachine tests
+  // statemachine 
   logic FSMERR = 0;
   logic [3:0] dscore, pscore, pcard3;
   logic load_pcard1, load_pcard2, load_pcard3;
@@ -106,8 +106,6 @@ module tb_task4 ();
       .player_win_light(player_win_light),
       .dealer_win_light(dealer_win_light)
   );
-
-
   task automatic check_FSM_OUT(input logic p1, input logic p2, input logic p3, input logic d1,
                                input logic d2, input logic d3, input logic pl, input logic dl);
     @(posedge clk);
@@ -161,6 +159,23 @@ module tb_task4 ();
       FSMERR = 1;
     end
   endtask
+
+  // task 4 top
+  logic CLOCK_50;
+  logic [3:0] KEY;
+  logic [9:0] LEDR;
+  logic [6:0] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;
+  task4 DUT (
+      .CLOCK_50(clk),
+      .KEY(key),
+      .LEDR(ledr),
+      .HEX5(HEX5),
+      .HEX4(HEX4),
+      .HEX3(HEX3),
+      .HEX2(HEX2),
+      .HEX1(HEX1),
+      .HEX0(HEX0)
+  );
 
   initial begin : TEST_SUITE
     resetb = 0;
@@ -263,7 +278,16 @@ module tb_task4 ();
       else $display("PASS");
     end
 
-    if (!(FSMERR & reg4ERR & scorehandERR & card7segERR)) $display("ALL PASS");
+    resetb = 0;
+    @(posedge clk);
+    resetb = 1;  // toggle reset
+    @(posedge clk);
+
+    begin : SMOKE
+      //TODO ADD TS
+      //TB PMO
+    end
+
     $stop;
   end
 endmodule
