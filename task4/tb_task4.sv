@@ -85,7 +85,7 @@ module tb_task4 ();
       end
   endtask
 
-  // statemachine 
+  // statemachine
   logic FSMERR = 0;
   logic [3:0] dscore, pscore, pcard3;
   logic load_pcard1, load_pcard2, load_pcard3;
@@ -240,6 +240,8 @@ module tb_task4 ();
       @(posedge clk);
       assert (FSM.p_state == `WAIT)
       else $error("invalid state, expected: %b, actual: %b", `WAIT, FSM.p_state);
+      assert (FSM.LEDR == 9'b0)
+      else $error("LED ERROR");
 
       check_FSM_OUT(1, 0, 0, 0, 0, 0, 0, 0);
       assert (FSM.p_state == `P1)
@@ -283,8 +285,24 @@ module tb_task4 ();
     @(posedge clk);
 
     begin : SMOKE
-      //TODO ADD TS
-      //TB PMO
+      @(posedge clk)  //draw cards;
+      assert (DUT.dp.pcard1 == 0)
+        $error("FAILED P1");
+
+      @(posedge clk)  //draw cards;
+      assert (DUT.dp.dcard1 == 0)
+        $error("FAILED D1");
+
+      @(posedge clk)  //draw cards;
+      assert (DUT.dp.pcard2 == 0)
+        $error("FAILED P2");
+
+      @(posedge clk)  //draw cards;
+      assert (DUT.dp.dcard2 == 0)
+        $error("FAILED D2");
+
+      assert (DUT.sm.LEDR != 0)  //check if LED toggles ie score is displayed
+      else $error("LED DISPLAY ERROR");
     end
 
     $stop;
