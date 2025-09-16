@@ -85,7 +85,7 @@ module statemachine (
         endcase
       end
       `D3: n_state = `SCORE;
-      `SCORE: n_state = `SCORE;
+      `SCORE: n_state = `SCORE;  //might need 1 mor state after score for score to sync
       default: n_state = `WAIT;
     endcase
   end
