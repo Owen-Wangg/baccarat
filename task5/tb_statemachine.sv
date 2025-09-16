@@ -109,6 +109,8 @@ module tb_statemachine ();
     @(posedge clk);
     assert (FSM.p_state == `WAIT)
     else $error("invalid state, expected: %b, actual: %b", `WAIT, FSM.p_state);
+    assert (FSM.player_win_light == 0 && FSM.dealer_win_light == 0)
+    else $error("LED ERROR");
 
     check_FSM_OUT(1, 0, 0, 0, 0, 0, 0, 0);
     assert (FSM.p_state == `P1)
