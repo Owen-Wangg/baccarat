@@ -32,7 +32,7 @@ module statemachine (
   `define SCORE 4'b1011
   `define PSCORE3 (pscore - midscore)
 
-  logic [2:0] p_state, n_state;
+  logic [3:0] p_state, n_state;
   logic [3:0] midscore = 0;  //score after D2
 
   //present state register
