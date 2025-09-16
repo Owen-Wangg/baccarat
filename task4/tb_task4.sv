@@ -301,14 +301,17 @@ module tb_task4 ();
       else $error("FAILED P1");
 
       @(posedge clk)  //draw cards;
+      @(posedge clk)  //update reg;
       assert (DUT.dp.dcard1 != 0)
       else $error("FAILED D1");
 
       @(posedge clk)  //draw cards;
+      @(posedge clk)  //update reg;
       assert (DUT.dp.pcard2 != 0)
       else $error("FAILED P2");
 
       @(posedge clk)  //draw cards;
+      @(posedge clk)  //update reg;
       assert (DUT.dp.dcard2 != 0)
       else $error("FAILED D2");
 
