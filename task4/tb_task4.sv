@@ -50,15 +50,15 @@ module tb_task4 ();
   logic [3:0] SW;
   logic [6:0] HEX;
   card7seg CARD7SEG (
-      .SW  (SW),
-      .HEX0(HEX)
+      .card  (SW),
+      .seg7(HEX)
   );
   task automatic check_7_seg(input logic [3:0] data, input logic [6:0] expected);
     SW = data;
     @(posedge clk)
-      assert (CARD7SEG.HEX0 == expected)
+      assert (CARD7SEG.seg7 == expected)
       else begin
-        $error("Expected: %b, Actual %b", expected, CARD7SEG.HEX0);
+        $error("Expected: %b, Actual %b", expected, CARD7SEG.seg7);
         card7segERR = 1;
       end
   endtask
@@ -161,8 +161,8 @@ module tb_task4 ();
   endtask
 
   // task 4 top
-  logic [3:0] KEY;
-  logic [9:0] LEDR;
+  logic [3:0] key;
+  logic [9:0] ledr;
   logic [6:0] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;
   task4 DUT (
       .CLOCK_50(clk),
@@ -240,7 +240,7 @@ module tb_task4 ();
       @(posedge clk);
       assert (FSM.p_state == `WAIT)
       else $error("invalid state, expected: %b, actual: %b", `WAIT, FSM.p_state);
-      assert (FSM.LEDR == 9'b0)
+      assert (FSM.player_win_light == 0 && FSM.dealer_win_light == 0)
       else $error("LED ERROR");
 
       check_FSM_OUT(1, 0, 0, 0, 0, 0, 0, 0);
@@ -301,7 +301,7 @@ module tb_task4 ();
       assert (DUT.dp.dcard2 == 0)
         $error("FAILED D2");
 
-      assert (DUT.sm.LEDR != 0)  //check if LED toggles ie score is displayed
+      assert (DUT.LEDR != 0)  //check if LED toggles ie score is displayed
       else $error("LED DISPLAY ERROR");
     end
 
