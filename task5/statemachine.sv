@@ -125,7 +125,7 @@ module statemachine (
           end
         end
       end
-      `P3: load_dcard1 = 1;
+      `P3: load_pcard3 = 1;
       `D3: load_dcard3 = 1;
       `SCORE: begin
         if (pscore > dscore) player_win_light = 1;
