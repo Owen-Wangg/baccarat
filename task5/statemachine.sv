@@ -41,6 +41,12 @@ module statemachine (
     else p_state <= n_state;
   end
 
+  //save score after second cards are dealt
+  always_ff @(posedge slow_clock or negedge resetb) begin
+    if (!resetb) midscore <= 0;
+    else if (p_state == `D2) midscore <= pscore;
+  end
+
   //next state logic
   always_comb begin
     unique case (p_state)
@@ -106,10 +112,7 @@ module statemachine (
       `P1: load_pcard1 = 1;
       `P2: load_pcard2 = 1;
       `D1: load_dcard1 = 1;
-      `D2: begin
-        load_dcard2 = 1;
-        midscore = pscore;
-      end
+      `D2: load_dcard2 = 1;
       `NATURAL: begin
         //natural
         if (pscore >= 8 || dscore >= 8) begin
