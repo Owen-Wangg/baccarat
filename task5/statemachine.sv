@@ -30,10 +30,11 @@ module statemachine (
   `define P3 4'b1001
   `define D3 4'b1010
   `define SCORE 4'b1011
-  `define PSCORE3 (pscore - midscore)
 
   logic [3:0] p_state, n_state;
   logic [3:0] midscore = 0;  //score after D2
+  logic [3:0] p3;
+  assign p3 = pscore - midscore;
 
   //present state register
   always_ff @(posedge slow_clock) begin
@@ -72,19 +73,19 @@ module statemachine (
         case (dscore)
           4'd7: n_state = `SCORE;
           4'd6: begin
-            if (`PSCORE3 == 6 || `PSCORE3 == 7) n_state = `D3;
+            if (p3 == 6 || p3 == 7) n_state = `D3;
             else n_state = `SCORE;
           end
           4'd5: begin
-            if (`PSCORE3 >= 4 && `PSCORE3 <= 7) n_state = `D3;
+            if (p3 >= 4 && p3 <= 7) n_state = `D3;
             else n_state = `SCORE;
           end
           4'd4: begin
-            if (`PSCORE3 >= 2 && `PSCORE3 <= 7) n_state = `D3;
+            if (p3 >= 2 && p3 <= 7) n_state = `D3;
             else n_state = `SCORE;
           end
           4'd3: begin
-            if (`PSCORE3 != 8) n_state = `D3;
+            if (p3 != 8) n_state = `D3;
             else n_state = `SCORE;
           end
           default: n_state = `D3;
