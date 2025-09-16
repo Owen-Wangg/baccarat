@@ -15,18 +15,25 @@ module statemachine (
 );
 
   // The code describing your state machine will go here.  Remember that
-  // a state machine consists of next state logic, output logic, and the 
+  // a state machine consists of next state logic, output logic, and the
   // registers that hold the state.  You will want to review your notes from
   // CPEN 211 or equivalent if you have forgotten how to write a state machine.
 
-  `define WAIT 3'b000
-  `define P1 3'b001
-  `define P2 3'b010
-  `define D1 3'b011
-  `define D2 3'b100
-  `define STOP 3'b101
+  `define WAIT 4'b0000
+  `define P1 4'b0001
+  `define P2 4'b0010
+  `define D1 4'b0011
+  `define D2 4'b0100
+  `define NATURAL 4'b0101
+  `define P05 4'b0111
+  `define P67 4'b1000
+  `define P3 4'b1001
+  `define D3 4'b1010
+  `define SCORE 4'b1011
+  `define PSCORE3 (pscore - midscore)
 
   logic [2:0] p_state, n_state;
+  logic [3:0] midscore = 0;  //score after D2
 
   //present state register
   always_ff @(posedge slow_clock) begin
@@ -36,13 +43,49 @@ module statemachine (
 
   //next state logic
   always_comb begin
-    case (p_state)
+    unique case (p_state)
       `WAIT: n_state = `P1;
       `P1: n_state = `D1;
       `D1: n_state = `P2;
       `P2: n_state = `D2;
-      `D2: n_state = `STOP;
-      `STOP: n_state = `STOP;
+      `D2: begin
+        if (pscore >= 8 || dscore >= 8) begin
+          n_state = `NATURAL;
+        end else if (pscore >= 6) begin
+          n_state = `P67;
+        end else begin
+          n_state = `P3;
+        end
+      end
+      `P3: n_state = `P05;
+      `P67: begin
+        if (dscore <= 5) n_state = `D3;
+        else n_state = `SCORE;
+      end
+      `P05: begin
+        case (dscore)
+          4'd7: n_state = `SCORE;
+          4'd6: begin
+            if (`PSCORE3 == 6 || `PSCORE3 == 7) n_state = `D3;
+            else n_state = `SCORE;
+          end
+          4'd5: begin
+            if (`PSCORE3 >= 4 && `PSCORE3 <= 7) n_state = `D3;
+            else n_state = `SCORE;
+          end
+          4'd4: begin
+            if (`PSCORE3 >= 2 && `PSCORE3 <= 7) n_state = `D3;
+            else n_state = `SCORE;
+          end
+          4'd3: begin
+            if (`PSCORE3 != 8) n_state = `D3;
+            else n_state = `SCORE;
+          end
+          default: n_state = `D3;
+        endcase
+      end
+      `D3: n_state = `SCORE;
+      `SCORE: n_state = `SCORE;
       default: n_state = `WAIT;
     endcase
   end
@@ -59,23 +102,15 @@ module statemachine (
     player_win_light = 0;
     dealer_win_light = 0;
 
-    case (p_state)
-      `WAIT: begin
-        //outputs already default
-      end
-      `P1: begin
-        load_pcard1 = 1;
-      end
-      `P2: begin
-        load_pcard2 = 1;
-      end
-      `D1: begin
-        load_dcard1 = 1;
-      end
+    unique case (p_state)
+      `P1: load_pcard1 = 1;
+      `P2: load_pcard2 = 1;
+      `D1: load_dcard1 = 1;
       `D2: begin
         load_dcard2 = 1;
+        midscore = pscore;
       end
-      `STOP: begin
+      `NATURAL: begin
         //natural
         if (pscore >= 8 || dscore >= 8) begin
           if (pscore > dscore) player_win_light = 1;
@@ -85,26 +120,18 @@ module statemachine (
             dealer_win_light = 1;
           end
         end
-        // else if(pscore <= 5) begin
-        //     //player draws third card
-        //     load_pcard3 = 1;
-
-        //     //dealer draws third card based on rules
-        //     if(dscore <= 5) begin
-        //         load_dcard3 = 1;
-        //     end
-        // end
-        // else if(pscore == 6 || pscore == 7) begin
-        //     //player stands, dealer draws third card if dscore <= 5
-        //     if(dscore <= 5) begin
-        //         load_dcard3 = 1;
-        //     end
-        // end
       end
-
-      default: begin
-        //outputs already default
+      `P3: load_dcard1 = 1;
+      `D3: load_dcard3 = 1;
+      `SCORE: begin
+        if (pscore > dscore) player_win_light = 1;
+        else if (dscore > pscore) dealer_win_light = 1;
+        else begin  // tie
+          player_win_light = 1;
+          dealer_win_light = 1;
+        end
       end
+      default: ;  //outputs already default
     endcase
   end
 endmodule
