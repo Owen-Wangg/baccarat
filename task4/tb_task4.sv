@@ -19,7 +19,14 @@ module tb_task4 ();
   logic clk, resetb;
   initial begin : CLK
     clk = 0;
-    forever #5 clk = ~clk;
+    forever #10 clk = ~clk;
+  end
+
+  //fclk
+  logic fclk;
+  initial begin : FCLK
+    fclk = 0;
+    forever #2 fclk = ~fclk;
   end
 
   //reg4
@@ -50,7 +57,7 @@ module tb_task4 ();
   logic [3:0] SW;
   logic [6:0] HEX;
   card7seg CARD7SEG (
-      .card  (SW),
+      .card(SW),
       .seg7(HEX)
   );
   task automatic check_7_seg(input logic [3:0] data, input logic [6:0] expected);
@@ -164,8 +171,9 @@ module tb_task4 ();
   logic [3:0] key;
   logic [9:0] ledr;
   logic [6:0] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;
+  assign key = {resetb, 2'b00, clk};
   task4 DUT (
-      .CLOCK_50(clk),
+      .CLOCK_50(fclk),
       .KEY(key),
       .LEDR(ledr),
       .HEX5(HEX5),
@@ -189,10 +197,12 @@ module tb_task4 ();
       check_reg4(1, 4'b0001, 4'b0001);  // load new val
 
       resetb = 0;
+      @(posedge clk);  //need to let signal settle before clk
       @(posedge clk);
       assert (REG4.out == 4'b0000)
       else begin
         reg4ERR = 1;
+        $display("RESET FAIL");
       end
       resetb = 1;
 
@@ -286,20 +296,21 @@ module tb_task4 ();
 
     begin : SMOKE
       @(posedge clk)  //draw cards;
-      assert (DUT.dp.pcard1 == 0)
-        $error("FAILED P1");
+      @(posedge clk)  //update reg;
+      assert (DUT.dp.pcard1 != 0)
+      else $error("FAILED P1");
 
       @(posedge clk)  //draw cards;
-      assert (DUT.dp.dcard1 == 0)
-        $error("FAILED D1");
+      assert (DUT.dp.dcard1 != 0)
+      else $error("FAILED D1");
 
       @(posedge clk)  //draw cards;
-      assert (DUT.dp.pcard2 == 0)
-        $error("FAILED P2");
+      assert (DUT.dp.pcard2 != 0)
+      else $error("FAILED P2");
 
       @(posedge clk)  //draw cards;
-      assert (DUT.dp.dcard2 == 0)
-        $error("FAILED D2");
+      assert (DUT.dp.dcard2 != 0)
+      else $error("FAILED D2");
 
       assert (DUT.LEDR != 0)  //check if LED toggles ie score is displayed
       else $error("LED DISPLAY ERROR");
