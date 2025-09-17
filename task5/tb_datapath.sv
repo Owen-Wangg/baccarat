@@ -4,7 +4,7 @@ module tb_datapath ();
   // in the .sv file.  Note that in our tests the simulator will exit after
   // 10,000 ticks (equivalent to "initial #10000 $finish();").
 
-  logic sclk, clk, resetb;
+  logic fclk, clk, resetb;
   logic load_pcard1, load_pcard2, load_pcard3 = 0;
   logic load_dcard1, load_dcard2, load_dcard3 = 0;
   logic [3:0] p3_out, pscore, dscore;
@@ -12,8 +12,8 @@ module tb_datapath ();
   logic ERR = 0;
 
   datapath DUT (
-      .slow_clock(sclk),
-      .fast_clock(clk),
+      .slow_clock(clk),
+      .fast_clock(fclk),
       .resetb(resetb),
       .load_pcard1(load_pcard1),
       .load_pcard2(load_pcard2),
@@ -49,14 +49,14 @@ module tb_datapath ();
 
   //fast clk
   initial begin
-    clk = 0;
-    forever #5 clk = ~clk;
+    fclk = 0;
+    forever #5 fclk = ~fclk;
   end
 
-  //slow af clk
+  //slow clk
   initial begin
-    sclk = 0;
-    forever #20 sclk = ~sclk;
+    clk = 0;
+    forever #20 clk = ~clk;
   end
 
   initial begin
@@ -98,7 +98,6 @@ module tb_datapath ();
 
     if (ERR) $display("FAIL");
     else $display("PASS");
+    $stop;
   end
-
-
 endmodule
