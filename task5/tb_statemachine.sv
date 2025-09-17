@@ -9,12 +9,18 @@ module tb_statemachine ();
   `define QUEEN 4'b1100
   `define JACK 4'b1011
 
-  `define WAIT 3'b000
-  `define P1 3'b001
-  `define P2 3'b010
-  `define D1 3'b011
-  `define D2 3'b100
-  `define STOP 3'b101
+  `define WAIT 4'b0000
+  `define P1 4'b0001
+  `define P2 4'b0010
+  `define D1 4'b0011
+  `define D2 4'b0100
+
+  `define NATURAL 4'b0101
+  `define P05 4'b0111
+  `define P67 4'b1000
+  `define P3 4'b1001
+  `define D3 4'b1010
+  `define SCORE 4'b1011
 
   //clk
   logic clk, resetb;
@@ -115,18 +121,51 @@ module tb_statemachine ();
     check_FSM_OUT(1, 0, 0, 0, 0, 0, 0, 0);
     assert (FSM.p_state == `P1)
     else $error("invalid state, expected: %b, actual: %b", `P1, FSM.p_state);
-    check_FSM_OUT(0, 0, 0, 1, 0, 0, 0, 0);
 
+    check_FSM_OUT(0, 0, 0, 1, 0, 0, 0, 0);
     assert (FSM.p_state == `D1)
     else $error("invalid state, expected: %b, actual: %b", `D1, FSM.p_state);
-    check_FSM_OUT(0, 1, 0, 0, 0, 0, 0, 0);
 
+    check_FSM_OUT(0, 1, 0, 0, 0, 0, 0, 0);
     assert (FSM.p_state == `P2)
     else $error("invalid state, expected: %b, actual: %b", `P2, FSM.p_state);
-    check_FSM_OUT(0, 0, 0, 0, 1, 0, 0, 0);
 
+    check_FSM_OUT(0, 0, 0, 0, 1, 0, 0, 0);
     assert (FSM.p_state == `D2)
     else $error("invalid state, expected: %b, actual: %b", `D2, FSM.p_state);
+
+    // @(posedge clk);
+    if (FSM.p_state == `NATURAL) begin
+      assert (pscore >= 8 || dscore >= 8)
+      else $error("Invalid natural state, expected pscore or dscore >= 8, actual pscore: %d, actual dscore: %d", pscore, dscore);
+    end
+
+    if(FSM.p_state == `P05) begin
+      assert (pscore <= 5)
+      else $error("Invalid P05 state, expected pscore <= 5, actual pscore: %d", pscore);
+    end
+
+    if(FSM.p_state == `P67) begin
+      assert (pscore == 6 || pscore == 7)
+      else $error("Invalid P67 state, expected pscore == 6 or pscore == 7, actual pscore: %d", pscore);
+    end
+
+    if(FSM.p_state == `P3) begin
+      assert (pscore <= 5)
+      else $error("Invalid P3 state, expected pscore <= 5, actual pscore: %d", pscore);
+    end
+
+    if(FSM.p_state == `D3) begin
+      assert (dscore <= 5)
+      else $error("Invalid D3 state, expected dscore <= 5, actual dscore: %d", dscore);
+    end
+
+    if(FSM.p_state == `SCORE) begin
+      assert (player_win_light == 1 || dealer_win_light == 1)
+      else $error("Invalid SCORE state, expected player_win_light == 1 or dealer_win_light == 1, actual player_win_light: %b, actual dealer_win_light: %b", player_win_light, dealer_win_light);
+    end
+
+    $stop;
 
     pscore = 9;
     dscore = 1;  // player win
@@ -146,5 +185,6 @@ module tb_statemachine ();
 
     if (FSMERR) $display("FAIL");
     else $display("PASS");
+    $stop;
   end
 endmodule
