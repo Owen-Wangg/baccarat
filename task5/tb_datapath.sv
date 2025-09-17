@@ -33,12 +33,13 @@ module tb_datapath ();
   );
 
   task automatic test_load(ref logic in);
-    logic [41:0] temp = {HEX5, HEX4, HEX3, HEX2, HEX1, HEX0};
-    in = 1;
+    logic [41:0] temp, out;
+    temp = {HEX5, HEX4, HEX3, HEX2, HEX1, HEX0};
+    in   = 1;
     @(posedge clk);
     in = 0;
     @(posedge clk);
-    logic [41:0] out = {HEX5, HEX4, HEX3, HEX2, HEX1, HEX0};
+    out = {HEX5, HEX4, HEX3, HEX2, HEX1, HEX0};
     assert (out != temp)  //check dat value of out changed
     else begin
       $error("Register load fail");
