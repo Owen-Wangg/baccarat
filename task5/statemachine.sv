@@ -21,64 +21,32 @@ module statemachine (
 
   `define WAIT 4'b0000
 
-
-
   `define P1 4'b0001
-
-
 
   `define P2 4'b0010
 
-
-
   `define D1 4'b0011
-
-
 
   `define D2 4'b0100
 
-
-
   `define NATURAL 4'b0101
-
-
-
-  `define P05 4'b0111
-
-
 
   `define P67 4'b1000
 
-
-
   `define P3 4'b1001
 
-
-
   `define D3 4'b1010
-
-
 
   `define SCORE 4'b1011
 
 
 
-
   logic [3:0] p_state, n_state;
-  logic [3:0] midscore = 0;  //score after D2
-  logic [3:0] p3;
-  assign p3 = pscore - midscore;
 
   //present state register
   always_ff @(posedge slow_clock) begin
     if (!resetb) p_state <= `WAIT;
     else p_state <= n_state;
-  end
-
-  //save score after second cards are dealt
-  always_ff @(posedge slow_clock or negedge resetb) begin
-    if (!resetb) midscore <= 0;
-    else if (p_state == `D2) midscore <= pscore;
   end
 
   //next state logic
@@ -97,28 +65,27 @@ module statemachine (
           n_state = `P3;
         end
       end
-      `P3: n_state = `P05;
       `P67: begin
         if (dscore <= 5) n_state = `D3;
         else n_state = `SCORE;
       end
-      `P05: begin
+      `P3: begin
         case (dscore)
           4'd7: n_state = `SCORE;
           4'd6: begin
-            if (p3 == 6 || p3 == 7) n_state = `D3;
+            if (pcard3 == 6 || pcard3 == 7) n_state = `D3;
             else n_state = `SCORE;
           end
           4'd5: begin
-            if (p3 >= 4 && p3 <= 7) n_state = `D3;
+            if (pcard3 >= 4 && pcard3 <= 7) n_state = `D3;
             else n_state = `SCORE;
           end
           4'd4: begin
-            if (p3 >= 2 && p3 <= 7) n_state = `D3;
+            if (pcard3 >= 2 && pcard3 <= 7) n_state = `D3;
             else n_state = `SCORE;
           end
           4'd3: begin
-            if (p3 != 8) n_state = `D3;
+            if (pcard3 != 8) n_state = `D3;
             else n_state = `SCORE;
           end
           default: n_state = `D3;

@@ -10,13 +10,19 @@ module tb_statemachine ();
 
 
 
+
+
   `define KING 4'b1101
 
 
 
 
 
+
+
   `define QUEEN 4'b1100
+
+
 
 
 
@@ -29,7 +35,11 @@ module tb_statemachine ();
 
 
 
+
+
   `define WAIT 4'b0000
+
+
 
 
 
@@ -41,13 +51,19 @@ module tb_statemachine ();
 
 
 
+
+
   `define P2 4'b0010
 
 
 
 
 
+
+
   `define D1 4'b0011
+
+
 
 
 
@@ -60,7 +76,11 @@ module tb_statemachine ();
 
 
 
+
+
   `define NATURAL 4'b0101
+
+
 
 
 
@@ -72,7 +92,11 @@ module tb_statemachine ();
 
 
 
+
+
   `define P67 4'b1000
+
+
 
 
 
@@ -84,13 +108,19 @@ module tb_statemachine ();
 
 
 
+
+
   `define D3 4'b1010
 
 
 
 
 
+
+
   `define SCORE 4'b1011
+
+
 
 
 
@@ -229,8 +259,6 @@ module tb_statemachine ();
 
       assert (pscore <= 5)
       else $error("Invalid P3 state, expected pscore <= 5, actual pscore: %d", pscore);
-
-      @(posedge clk);  //need another clk cycle to get to o5
     end
 
     @(posedge clk);  //deal third or win;
