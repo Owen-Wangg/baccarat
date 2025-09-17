@@ -69,8 +69,10 @@ module tb_task5 ();
     assert (DUT.dp.dcard2 != 0)
     else $error("FAILED D2");
 
+    @(posedge clk)  //draw 3rd;
+    @(posedge clk)  //end game;
     assert (DUT.LEDR != 0)  //check if LED toggles ie score is displayed
-    else $error("LED DISPLAY ERROR");
+    else $error("FAIL");
 
     $stop;
   end
