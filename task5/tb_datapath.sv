@@ -68,7 +68,7 @@ module tb_datapath ();
     test_load(load_pcard1);
     test_load(load_pcard2);
     test_load(load_pcard3);
-    assert (DUT.p3card == p3_out)
+    assert (DUT.pcard3 == p3_out)
     else begin
       $error("FAILED TO UPDATE P3");
       ERR = 1;
@@ -81,14 +81,14 @@ module tb_datapath ();
     assert (pscore && dscore)
     else begin
       if (!pscore) begin
-        assert ((DUT.p1card + DUT.p2card + DUT.p3card % 10 == 0))
+        assert ((DUT.pcard1 + DUT.pcard1 + DUT.pcard1 % 10 == 0))
         else begin
           ERR = 1;
           $error("FAILED TO UPDATE SCORE");
         end
       end
       if (!dscore) begin
-        assert ((DUT.d1card + DUT.d2card + DUT.d3card % 10 == 0))
+        assert ((DUT.dcard1 + DUT.dcard2 + DUT.dcard3 % 10 == 0))
         else begin
           ERR = 1;
           $error("FAILED TO UPDATE SCORE");
