@@ -20,16 +20,49 @@ module statemachine (
   // CPEN 211 or equivalent if you have forgotten how to write a state machine.
 
   `define WAIT 4'b0000
+
+
+
   `define P1 4'b0001
+
+
+
   `define P2 4'b0010
+
+
+
   `define D1 4'b0011
+
+
+
   `define D2 4'b0100
+
+
+
   `define NATURAL 4'b0101
+
+
+
   `define P05 4'b0111
+
+
+
   `define P67 4'b1000
+
+
+
   `define P3 4'b1001
+
+
+
   `define D3 4'b1010
+
+
+
   `define SCORE 4'b1011
+
+
+
 
   logic [3:0] p_state, n_state;
   logic [3:0] midscore = 0;  //score after D2

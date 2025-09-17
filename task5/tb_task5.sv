@@ -46,31 +46,31 @@ module tb_task5 ();
       .HEX0(HEX0)
   );
 
-    inital begin
+  initial begin
     resetb = 0;
     @(posedge clk);
     resetb = 1;  // toggle reset
     @(posedge clk);
 
-      @(posedge clk)  //draw cards;
-      @(posedge clk)  //update reg;
-      assert (DUT.dp.pcard1 != 0)
-      else $error("FAILED P1");
+    @(posedge clk)  //draw cards;
+    @(posedge clk)  //update reg;
+    assert (DUT.dp.pcard1 != 0)
+    else $error("FAILED P1");
 
-      @(posedge clk)  //draw cards;
-      assert (DUT.dp.dcard1 != 0)
-      else $error("FAILED D1");
+    @(posedge clk)  //draw cards;
+    assert (DUT.dp.dcard1 != 0)
+    else $error("FAILED D1");
 
-      @(posedge clk)  //draw cards;
-      assert (DUT.dp.pcard2 != 0)
-      else $error("FAILED P2");
+    @(posedge clk)  //draw cards;
+    assert (DUT.dp.pcard2 != 0)
+    else $error("FAILED P2");
 
-      @(posedge clk)  //draw cards;
-      assert (DUT.dp.dcard2 != 0)
-      else $error("FAILED D2");
+    @(posedge clk)  //draw cards;
+    assert (DUT.dp.dcard2 != 0)
+    else $error("FAILED D2");
 
-      assert (DUT.LEDR != 0)  //check if LED toggles ie score is displayed
-      else $error("LED DISPLAY ERROR");
+    assert (DUT.LEDR != 0)  //check if LED toggles ie score is displayed
+    else $error("LED DISPLAY ERROR");
 
     $stop;
   end
