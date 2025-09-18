@@ -21,23 +21,43 @@ module statemachine (
 
   `define WAIT 4'b0000
 
+
+
   `define P1 4'b0001
+
+
 
   `define P2 4'b0010
 
+
+
   `define D1 4'b0011
+
+
 
   `define D2 4'b0100
 
+
+
   `define NATURAL 4'b0101
+
+
 
   `define P67 4'b1000
 
+
+
   `define P3 4'b1001
+
+
 
   `define D3 4'b1010
 
+
+
   `define SCORE 4'b1011
+
+
 
 
 
@@ -93,7 +113,7 @@ module statemachine (
       end
       `D3: n_state = `SCORE;
       `SCORE: n_state = `SCORE;  //might need 1 mor state after score for score to sync
-      default: n_state = `WAIT;
+      default: n_state = `SCORE;
     endcase
   end
 
