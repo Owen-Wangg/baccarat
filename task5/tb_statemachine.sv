@@ -4,128 +4,20 @@ module tb_statemachine ();
   // in the .sv file.  Note that in our tests the simulator will exit after
   // 10,000 ticks (equivalent to "initial #10000 $finish();").
 
-  `define ACE 4'b0001
-
-
-
-
-
-
-
-  `define KING 4'b1101
-
-
-
-
-
-
-
-  `define QUEEN 4'b1100
-
-
-
-
-
-
-
-  `define JACK 4'b1011
-
-
-
-
-
-
-
-
-  `define WAIT 4'b0000
-
-
-
-
-
-
-
-  `define P1 4'b0001
-
-
-
-
-
-
-
-  `define P2 4'b0010
-
-
-
-
-
-
-
-  `define D1 4'b0011
-
-
-
-
-
-
-
-  `define D2 4'b0100
-
-
-
-
-
-
-
-
-  `define NATURAL 4'b0101
-
-
-
-
-
-
-
-  `define P05 4'b0111
-
-
-
-
-
-
-
-  `define P67 4'b1000
-
-
-
-
-
-
-
-  `define P3 4'b1001
-
-
-
-
-
-
-
-  `define D3 4'b1010
-
-
-
-
-
-
-
-  `define SCORE 4'b1011
-
-
-
-
-
-
-
+  typedef enum logic [3:0] {
+    WAIT    = 4'b0000,
+    P1      = 4'b0001,
+    P2      = 4'b0010,
+    D1      = 4'b0011,
+    D2      = 4'b0100,
+    NATURAL = 4'b0101,
+    P3      = 4'b1001,
+    D3      = 4'b1010,
+    EVAL    = 4'b0111,
+    SCORE   = 4'b1011
+  } state_t;
+
+  state_t p_state, n_state;
 
   //clk
   logic clk, resetb;
@@ -218,30 +110,31 @@ module tb_statemachine ();
     @(posedge clk);
     resetb = 1;
     @(posedge clk);
-    assert (FSM.p_state == `WAIT)
-    else $error("invalid state, expected: %b, actual: %b", `WAIT, FSM.p_state);
+    assert (FSM.p_state == WAIT)
+    else $error("invalid state, expected: %b, actual: %b", WAIT, FSM.p_state);
     assert (FSM.player_win_light == 0 && FSM.dealer_win_light == 0)
     else $error("LED ERROR");
 
     check_FSM_OUT(1, 0, 0, 0, 0, 0, 0, 0);
-    assert (FSM.p_state == `P1)
-    else $error("invalid state, expected: %b, actual: %b", `P1, FSM.p_state);
+    assert (FSM.p_state == P1)
+    else $error("invalid state, expected: %b, actual: %b", P1, FSM.p_state);
 
     check_FSM_OUT(0, 0, 0, 1, 0, 0, 0, 0);
-    assert (FSM.p_state == `D1)
-    else $error("invalid state, expected: %b, actual: %b", `D1, FSM.p_state);
+    assert (FSM.p_state == D1)
+    else $error("invalid state, expected: %b, actual: %b", D1, FSM.p_state);
 
     check_FSM_OUT(0, 1, 0, 0, 0, 0, 0, 0);
-    assert (FSM.p_state == `P2)
-    else $error("invalid state, expected: %b, actual: %b", `P2, FSM.p_state);
+    assert (FSM.p_state == P2)
+    else $error("invalid state, expected: %b, actual: %b", P2, FSM.p_state);
 
     check_FSM_OUT(0, 0, 0, 0, 1, 0, 0, 0);  //goes to d2
-    assert (FSM.p_state == `D2)
-    else $error("invalid state, expected: %b, actual: %b", `D2, FSM.p_state);
+    assert (FSM.p_state == D2)
+    else $error("invalid state, expected: %b, actual: %b", D2, FSM.p_state);
 
+    @(posedge clk);
     @(posedge clk);  //deal third or win; //goes to post d2
 
-    if (FSM.p_state == `NATURAL) begin
+    if (FSM.p_state == NATURAL) begin
       assert (pscore >= 8 || dscore >= 8)
       else
         $error(
@@ -249,12 +142,12 @@ module tb_statemachine ();
             pscore,
             dscore
         );
-    end else if (FSM.p_state == `P67) begin
+    end else if (FSM.p_state == D3) begin
       assert (pscore == 6 || pscore == 7)
       else
         $error("Invalid P67 state, expected pscore == 6 or pscore == 7, actual pscore: %d", pscore);
     end else begin
-      assert (FSM.p_state == `P3)
+      assert (FSM.p_state == P3)
       else $error("Invalid P3 state, expected pscore <= 5, actual pscore: %d", pscore);
 
       assert (pscore <= 5)
@@ -263,17 +156,7 @@ module tb_statemachine ();
 
     @(posedge clk);  //deal third or win;
 
-    if (FSM.p_state == `P05) begin
-      assert (pscore <= 5)
-      else $error("Invalid P05 state, expected pscore <= 5, actual pscore: %d", pscore);
-    end
-
-    if (FSM.p_state == `D3) begin
-      assert (dscore <= 5)
-      else $error("Invalid D3 state, expected dscore <= 5, actual dscore: %d", dscore);
-    end
-
-    if (FSM.p_state == `SCORE) begin
+    if (FSM.p_state == SCORE) begin
       assert (player_win_light == 1 || dealer_win_light == 1)
       else
         $error(
@@ -285,7 +168,8 @@ module tb_statemachine ();
 
     $display("CHECK SCORE STATES");
     //check score states;
-    assign FSM.p_state = `SCORE;
+    @(posedge clk);
+    @(posedge clk);
     pscore = 9;
     dscore = 1;  // player win
     check_FSM_OUT(0, 0, 0, 0, 0, 0, 1, 0);

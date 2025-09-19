@@ -3,17 +3,20 @@ module tb_task5 ();
   // in the .sv file.  Note that in our tests the simulator will exit after
   // 100,000 ticks (equivalent to "initial #100000 $finish();").
 
-  `define ACE 4'b0001
-  `define KING 4'b1101
-  `define QUEEN 4'b1100
-  `define JACK 4'b1011
+  typedef enum logic [3:0] {
+    WAIT    = 4'b0000,
+    P1      = 4'b0001,
+    P2      = 4'b0010,
+    D1      = 4'b0011,
+    D2      = 4'b0100,
+    NATURAL = 4'b0101,
+    P3      = 4'b1001,
+    D3      = 4'b1010,
+    EVAL    = 4'b0111,
+    SCORE   = 4'b1011
+  } state_t;
 
-  `define WAIT 3'b000
-  `define P1 3'b001
-  `define P2 3'b010
-  `define D1 3'b011
-  `define D2 3'b100
-  `define STOP 3'b101
+  state_t p_state, n_state;
 
   //clk
   logic clk, resetb;
@@ -47,33 +50,84 @@ module tb_task5 ();
   );
 
   initial begin
-    resetb = 0;
-    @(posedge clk);
-    resetb = 1;  // toggle reset
-    @(posedge clk);
+    begin : SMOKE
+      resetb = 0;
+      @(posedge clk);
+      resetb = 1;  // toggle reset
+      @(posedge clk);
 
-    @(posedge clk)  //draw cards;
-    @(posedge clk)  //update reg;
-    assert (DUT.dp.pcard1 != 0)
-    else $error("FAILED P1");
+      @(posedge clk)  //draw cards;
+      @(posedge clk)  //update reg;
+      assert (DUT.dp.pcard1 != 0)
+      else $error("FAILED P1");
 
-    @(posedge clk)  //draw cards;
-    assert (DUT.dp.dcard1 != 0)
-    else $error("FAILED D1");
+      @(posedge clk)  //draw cards;
+      assert (DUT.dp.dcard1 != 0)
+      else $error("FAILED D1");
 
-    @(posedge clk)  //draw cards;
-    assert (DUT.dp.pcard2 != 0)
-    else $error("FAILED P2");
+      @(posedge clk)  //draw cards;
+      assert (DUT.dp.pcard2 != 0)
+      else $error("FAILED P2");
 
-    @(posedge clk)  //draw cards;
-    assert (DUT.dp.dcard2 != 0)
-    else $error("FAILED D2");
+      @(posedge clk)  //draw cards;
+      assert (DUT.dp.dcard2 != 0)
+      else $error("FAILED D2");
 
-    @(posedge clk)  //draw 3rd;
-    @(posedge clk)  //end game;
-    assert (DUT.LEDR != 0)  //check if LED toggles ie score is displayed
-    else $error("FAIL");
+      @(posedge clk);
+      @(posedge clk);  //draw 3rd;
+      @(posedge clk);  //end game;
+      assert (DUT.LEDR != 0)  //check if LED toggles ie score is displayed
+      else $error("FAIL");
 
+    end
+
+    begin : P6D3
+      resetb = 0;
+      @(posedge clk);
+      resetb = 1;  // toggle reset
+      @(posedge clk);
+      DUT.pscore = 6;
+      DUT.dscore = 3;
+      force DUT.sm.p_state = D2;
+      @(posedge clk);
+      release DUT.sm.p_state;
+
+      @(posedge clk);
+      @(posedge clk);
+      assert (DUT.sm.p_state == D3)
+      else $error("Invalid P6,D3");
+
+      @(posedge clk);
+      @(posedge clk);
+
+      assert (DUT.sm.player_win_light == 1)
+      else $error("Invalid P6,D3 win");
+    end
+
+
+    begin : P2D3
+      resetb = 0;
+      @(posedge clk);
+      resetb = 1;  // toggle reset
+      @(posedge clk);
+      DUT.pscore = 2;
+      DUT.dscore = 3;
+      force DUT.sm.p_state = D2;
+      @(posedge clk);
+      release DUT.sm.p_state;
+
+      @(posedge clk);
+      @(posedge clk);
+      assert (DUT.sm.p_state == P3)
+      else $error("Invalid P2,D3");
+
+      @(posedge clk);
+      @(posedge clk);
+
+
+      assert (DUT.sm.dealer_win_light == 1)
+      else $error("Invalid P2,D3 win");
+    end
     $stop;
   end
 endmodule
