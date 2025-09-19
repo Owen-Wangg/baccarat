@@ -20,21 +20,45 @@ module statemachine (
 
   `define WAIT 4'b0000
 
+
+
   `define P1 4'b0001
+
+
 
   `define P2 4'b0010
 
+
+
   `define D1 4'b0011
+
+
 
   `define D2 4'b0100
 
+
+
   `define NATURAL 4'b0101
+
+
 
   `define P3 4'b1001
 
+
+
   `define D3 4'b1010
 
+
+
+  `define EVAL 4'b0111
+
+
+
   `define SCORE 4'b1011
+
+
+
+
 
 
   logic [3:0] p_state, n_state;
@@ -52,7 +76,8 @@ module statemachine (
       `P1: n_state = `D1;
       `D1: n_state = `P2;
       `P2: n_state = `D2;
-      `D2: begin
+      `D2: n_state = `EVAL;
+      `EVAL: begin
         if (pscore >= 8 || dscore >= 8) begin
           n_state = `NATURAL;
         end else if (pscore >= 6) begin
