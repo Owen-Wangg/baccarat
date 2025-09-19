@@ -20,6 +20,8 @@ module statemachine (
 
   `define WAIT 4'b0000
 
+  `define P1 4'b0001
+
   `define P2 4'b0010
 
   `define D1 4'b0011
