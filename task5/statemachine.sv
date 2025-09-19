@@ -13,7 +13,6 @@ module statemachine (
     output logic player_win_light,
     output logic dealer_win_light
 );
-
   // The code describing your state machine will go here.  Remember that
   // a state machine consists of next state logic, output logic, and the
   // registers that hold the state.  You will want to review your notes from
@@ -21,44 +20,19 @@ module statemachine (
 
   `define WAIT 4'b0000
 
-
-
-  `define P1 4'b0001
-
-
-
   `define P2 4'b0010
-
-
 
   `define D1 4'b0011
 
-
-
   `define D2 4'b0100
-
-
 
   `define NATURAL 4'b0101
 
-
-
-  `define P67 4'b1000
-
-
-
   `define P3 4'b1001
-
-
 
   `define D3 4'b1010
 
-
-
   `define SCORE 4'b1011
-
-
-
 
 
   logic [3:0] p_state, n_state;
@@ -80,14 +54,11 @@ module statemachine (
         if (pscore >= 8 || dscore >= 8) begin
           n_state = `NATURAL;
         end else if (pscore >= 6) begin
-          n_state = `P67;
+          if (dscore <= 5) n_state = `D3;
+          else n_state = `SCORE;
         end else begin
           n_state = `P3;
         end
-      end
-      `P67: begin
-        if (dscore <= 5) n_state = `D3;
-        else n_state = `SCORE;
       end
       `P3: begin
         case (dscore)
