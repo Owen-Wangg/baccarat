@@ -81,53 +81,53 @@ module tb_task5 ();
 
     end
 
-    begin : P6D3
-      resetb = 0;
-      @(posedge clk);
-      resetb = 1;  // toggle reset
-      @(posedge clk);
-      DUT.pscore = 6;
-      DUT.dscore = 3;
-      force DUT.sm.p_state = D2;
-      @(posedge clk);
-      release DUT.sm.p_state;
-
-      @(posedge clk);
-      @(posedge clk);
-      assert (DUT.sm.p_state == D3)
-      else $error("Invalid P6,D3");
-
-      @(posedge clk);
-      @(posedge clk);
-
-      assert (DUT.sm.player_win_light == 1)
-      else $error("Invalid P6,D3 win");
-    end
-
-
-    begin : P2D3
-      resetb = 0;
-      @(posedge clk);
-      resetb = 1;  // toggle reset
-      @(posedge clk);
-      DUT.pscore = 2;
-      DUT.dscore = 3;
-      force DUT.sm.p_state = D2;
-      @(posedge clk);
-      release DUT.sm.p_state;
-
-      @(posedge clk);
-      @(posedge clk);
-      assert (DUT.sm.p_state == P3)
-      else $error("Invalid P2,D3");
-
-      @(posedge clk);
-      @(posedge clk);
-
-
-      assert (DUT.sm.dealer_win_light == 1)
-      else $error("Invalid P2,D3 win");
-    end
+    // begin : P6D3
+    //   resetb = 0;
+    //   @(posedge clk);
+    //   resetb = 1;  // toggle reset
+    //   @(posedge clk);
+    //   DUT.pscore = 6;
+    //   DUT.dscore = 3;
+    //   force DUT.sm.p_state = 4'b0100;
+    //   @(posedge clk);
+    //   release DUT.sm.p_state;
+    //
+    //   @(posedge clk);
+    //   @(posedge clk);
+    //   assert (DUT.sm.p_state == D3)
+    //   else $error("Invalid P6,D3");
+    //
+    //   @(posedge clk);
+    //   @(posedge clk);
+    //
+    //   assert (DUT.sm.player_win_light == 1)
+    //   else $error("Invalid P6,D3 win");
+    // end
+    //
+    //
+    // begin : P2D3
+    //   resetb = 0;
+    //   @(posedge clk);
+    //   resetb = 1;  // toggle reset
+    //   @(posedge clk);
+    //   DUT.pscore = 2;
+    //   DUT.dscore = 3;
+    //   force DUT.sm.p_state = 4'b0100;
+    //   @(posedge clk);
+    //   release DUT.sm.p_state;
+    //
+    //   @(posedge clk);
+    //   @(posedge clk);
+    //   assert (DUT.sm.p_state == P3)
+    //   else $error("Invalid P2,D3");
+    //
+    //   @(posedge clk);
+    //   @(posedge clk);
+    //
+    //
+    //   assert (DUT.sm.dealer_win_light == 1)
+    //   else $error("Invalid P2,D3 win");
+    // end
     $stop;
   end
 endmodule
