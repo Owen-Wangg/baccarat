@@ -1,3 +1,4 @@
+//Statemachine module
 module statemachine (
     input logic slow_clock,
     input logic resetb,

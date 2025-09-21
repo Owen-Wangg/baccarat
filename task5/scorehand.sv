@@ -1,3 +1,4 @@
+//Scorehand score computing module
 module scorehand (
     input  logic [3:0] card1,
     input  logic [3:0] card2,
@@ -12,6 +13,7 @@ module scorehand (
   //five bits to cover max score of 27
   logic [4:0] sum;
 
+  //Logic for counting score
   always_comb begin
     sum = 5'b00000;
 

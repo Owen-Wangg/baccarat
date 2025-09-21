@@ -1,13 +1,21 @@
+//Seven segment hex display module;
 module card7seg (
     input  logic [3:0] card,
     output logic [6:0] seg7
 );
 
   `define ACE 4'b0001
+
   `define KING 4'b1101
+
   `define QUEEN 4'b1100
+
   `define JACK 4'b1011
 
+
+
+
+  //Hex output logic
   always_comb begin
     case (card)
       `ACE: seg7 = 7'b0001000;  //Ace

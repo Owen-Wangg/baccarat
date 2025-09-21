@@ -1,3 +1,4 @@
+//Statemachine module
 module statemachine (
     input logic slow_clock,
     input logic resetb,
@@ -20,11 +21,17 @@ module statemachine (
   // CPEN 211 or equivalent if you have forgotten how to write a state machine.
 
   `define WAIT 3'b000
+
   `define P1 3'b001
+
   `define P2 3'b010
+
   `define D1 3'b011
+
   `define D2 3'b100
+
   `define STOP 3'b101
+
 
   logic [2:0] p_state, n_state;
 

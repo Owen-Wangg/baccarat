@@ -1,3 +1,7 @@
+//Datapath module
+// datapath code description. The datapath
+// hierarchically instantiates six card7seg blocks, two scorehand
+// blocks, and a dealcard block.
 module datapath (
     input logic slow_clock,
     input logic fast_clock,
@@ -19,7 +23,7 @@ module datapath (
     output logic [6:0] HEX0
 );
 
-  // The code describing your datapath will go here.  Your datapath 
+  // The code describing your datapath will go here.  Your datapath
   // will hierarchically instantiate six card7seg blocks, two scorehand
   // blocks, and a dealcard block.  The registers may either be instatiated
   // or included as sequential always blocks directly in this file.
