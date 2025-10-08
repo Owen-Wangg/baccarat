@@ -29,6 +29,7 @@ module statemachine (
     P3      = 4'b1001,
     D3      = 4'b1010,
     EVAL    = 4'b0111,
+    P3_CHECK = 4'b0110,  // pcard3 is loaded, so the dealer's draw can use it
     SCORE   = 4'b1011
   } state_t;
 
@@ -58,7 +59,10 @@ module statemachine (
           n_state = P3;
         end
       end
-      P3: begin
+      // pcard3 only reaches its register on the edge that leaves P3, so the
+      // dealer's drawing table is applied one state later.
+      P3: n_state = P3_CHECK;
+      P3_CHECK: begin
         case (dscore)
           4'd7: n_state = SCORE;
           4'd6: begin
