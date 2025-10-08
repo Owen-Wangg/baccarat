@@ -169,13 +169,30 @@ The hierarchical structure of the design:
 
 ```
 task5 (top-level)
-├── dealcard
 ├── datapath
-│   ├── reg4 (×6, instantiated per card)
+│   ├── dealcard
+│   ├── reg4 (×6, one per card slot)
 │   ├── card7seg (×6, one per display)
 │   └── scorehand (×2, player and dealer)
 └── statemachine
 ```
+
+### State Machine
+
+The controller in `task5/statemachine.sv` uses an enumerated state type:
+
+| State | Action |
+| --- | --- |
+| `WAIT` | Reset state; wait for the first clock press |
+| `P1`, `D1`, `P2`, `D2` | Deal the first four cards, alternating player and dealer |
+| `EVAL` | Check for a natural (8 or 9); otherwise decide whether the player or only the dealer draws |
+| `NATURAL` | Light the winner LEDs for a natural, then go to scoring |
+| `P3` | Deal the player's third card when the player's score is 0-5 |
+| `P3_CHECK` | Apply the dealer's drawing table, now that the player's third card is in its register |
+| `D3` | Deal the dealer's third card |
+| `SCORE` | Light the winner LEDs (both lit for a tie) and hold until reset |
+
+A card register loads on the clock edge that leaves its dealing state, so each card appears on the press after that state is entered.
 
 ### Key Design Decisions
 
@@ -228,60 +245,48 @@ The design was successfully verified on DE1-SoC hardware, demonstrating:
 
 ### Building the Project
 
-1. Clone this repository
-2. Open Quartus Prime and create a new project
-3. Add all `.sv` files from the appropriate task folder
-4. Import pin assignments from the `settings` folder
-5. Compile the design
-6. Program the FPGA with the generated `.sof` file
+**Option A: prebuilt bitstream.** Open the Quartus Programmer and load `Quartus/task5.sof` onto a DE1-SoC.
+
+**Option B: build from source.**
+
+1. Open `Quartus/task5.qpf` in Quartus Prime. Alternatively, create a new project with `task5` as
+   the top-level entity and add all `.sv` files from `task5/`.
+2. Import the pin assignments from `settings/DE1_SoC.qsf`.
+3. Compile the design and program the board with the generated `.sof`.
+4. Press `KEY3` to reset, then press `KEY0` to step through the states until the winner LEDs light.
 
 ### Running Simulations
 
-```bash
-# Compile design
+From the `task5/` folder in ModelSim/Questa:
+
+```tcl
+vlib work
 vlog *.sv
-
-# Run simulation
-vsim tb_task5
-
-# View waveforms
-view wave
+vsim work.tb_task5          # or tb_datapath, tb_scorehand, tb_statemachine
 add wave -r /*
 run -all
 ```
+
+To try the design interactively without a board, use the virtual DE1-SoC in `de1-gui/`
+(see [`de1-gui/README.md`](de1-gui/README.md)).
 
 ### Project Structure
 
 ```
 .
-├── task1/              # Seven-segment display implementation
+├── task1/                 Seven-segment card decoder
 │   ├── card7seg.sv
 │   └── tb_card7seg.sv
-├── task4/              # Initial four-card implementation
-│   ├── card7seg.sv
-│   ├── datapath.sv
-│   ├── dealcard.sv
-│   ├── scorehand.sv
-│   ├── statemachine.sv
-│   └── task4.sv
-└── task5/              # Complete Baccarat implementation
-    ├── card7seg.sv
-    ├── datapath.sv
-    ├── dealcard.sv
-    ├── scorehand.sv
-    ├── statemachine.sv
-    ├── task5.sv
-    ├── tb_card7seg.sv
-    ├── tb_datapath.sv
-    ├── tb_scorehand.sv
-    ├── tb_statemachine.sv
-    └── tb_task5.sv
+├── task4/                 Datapath and four-card dealing state machine
+│   ├── card7seg.sv, dealcard.sv, reg4.sv, scorehand.sv
+│   ├── datapath.sv, statemachine.sv, task4.sv
+│   └── tb_task4.sv
+├── task5/                 Complete Baccarat engine (third-card rules)
+│   ├── card7seg.sv, dealcard.sv, reg4.sv, scorehand.sv
+│   ├── datapath.sv, statemachine.sv, task5.sv
+│   └── tb_datapath.sv, tb_scorehand.sv, tb_statemachine.sv, tb_task5.sv
+├── Quartus/               Quartus project and compiled task5.sof
+├── de1-gui/               Virtual DE1-SoC board for simulation
+├── settings/              Pin assignments (DE1-SoC, DE0-CV)
+└── figures/               Diagrams used in this README
 ```
-
-## License
-
-This project is available for educational and personal use.
-
----
-
-*This project demonstrates practical application of digital design principles including finite state machines, datapath construction, hierarchical design methodology, and comprehensive hardware verification techniques.*
